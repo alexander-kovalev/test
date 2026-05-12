@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pdf2kindle"
+version = "0.1.0"
+description = "Convert PDF files to Kindle-compatible EPUB format"
+requires-python = ">=3.11"
+dependencies = [
+    "pypdfium2>=4",
+    "ebooklib>=0.18",
+    "Pillow>=10",
+    "pytesseract>=0.3",
+    "lxml>=5",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "reportlab"]
+
+[project.scripts]
+pdf2kindle = "pdf2kindle.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pdf2kindle"]
